@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Dennis Cochardo</title>
+<meta name="description" content="Project case files by Dennis Cochardo: Lift Cycle, an AI-assisted desktop gym app in C# and Avalonia, and a home NAS photo server built from an old laptop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denniscochardo.github.io/projects.html">
+<meta property="og:title" content="Projects | Dennis Cochardo">
+<meta property="og:description" content="Two projects, each documented from first decision to finished build.">
+<meta property="og:image" content="https://denniscochardo.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="index.html">Dennis Cochardo<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="resume.pdf">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="ptitle" style="padding-bottom:40px">
+      <p class="eyebrow">Projects</p>
+      <h1 id="ptitle">Case files.</h1>
+      <p class="lead">Each project is written up the same way: the goal, what I built, the decisions behind it, the results, and what comes next.</p>
+      <ol class="p-index">
+        <li><a href="#lift-cycle"><span class="no">01</span><span><span class="t">Lift Cycle</span><span class="d">AI-assisted desktop gym app · C#, .NET, Avalonia</span></span><span class="go">Read →</span></a></li>
+        <li><a href="#home-nas"><span class="no">02</span><span><span class="t">Home NAS</span><span class="d">Protected family photo server · OpenMediaVault, Docker, Tailscale</span></span><span class="go">Read →</span></a></li>
+      </ol>
+    </section>
+
+    <!-- ===== CASE FILE 01 ===== -->
+    <article class="case" id="lift-cycle" aria-labelledby="lc">
+      <p class="file">Case file 01 · Desktop app</p>
+      <h2 id="lc">Lift Cycle</h2>
+      <p class="one">A retro-styled gym companion that builds workout splits and meal plans with AI, keeps a food library and a workout streak, and keeps your music playing, all from one full-screen desktop app.</p>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo: design, development and documentation</dd></div>
+        <div><dt>Status</dt><dd>Desktop app built · Raspberry Pi testing next</dd></div>
+        <div><dt>Stack</dt><dd>C# · .NET 10 · Avalonia 11 (XAML) · JSON storage</dd></div>
+      </dl>
+
+      <div class="gallery">
+        <figure>
+          <div class="shot"><img src="assets/lift-cycle-desktop.webp" width="1400" height="840" alt="Lift Cycle home screen in a retro Windows 95 style: a large Workout Now button above Workout Builder, Plan Builder and Food Library buttons, a streak counter, and a Connect Spotify bar along the bottom."></div>
+          <figcaption>Home screen: one tap to start a workout.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="assets/lift-cycle-mobile.webp" width="600" height="1300" alt="Mobile version of the same home screen, stacked vertically, with a now-playing music bar and playback controls at the bottom." loading="lazy"></div>
+          <figcaption>Mobile version (planned).</figcaption>
+        </figure>
+      </div>
+
+      <div class="brief">
+        <h3>The goal</h3>
+        <p>Phase 1 was a C# console app I built in MSSA, with a menu, food library, plan builder and progress tracker. Phase 2 turns it into a real touch app that runs on a Raspberry Pi, without throwing away the Phase 1 code.</p>
+      </div>
+      <div class="brief">
+        <h3>What I built</h3>
+        <ul>
+          <li><b>Workout Now:</b> a calendar of splits, one exercise at a time with sets, weight and reps, a rest timer, and a streak that grows when you finish.</li>
+          <li><b>Workout Builder:</b> builds a weekly split from your goals with AI, or manually from 12 templates and 887 built-in exercises that work offline.</li>
+          <li><b>Meal Builder:</b> AI-generated meal plans in grams, or hand-picked from your own foods.</li>
+          <li><b>Food Library:</b> foods grouped by category, with nutrition search from the USDA FoodData Central API.</li>
+          <li><b>Spotify bar:</b> album art and playback controls that stay along the bottom of every screen.</li>
+        </ul>
+      </div>
+      <div class="brief">
+        <h3>Key decisions</h3>
+        <ul>
+          <li><b>Avalonia over WPF or MAUI:</b> it had to run on a Raspberry Pi (Linux on ARM). WPF and WinForms are Windows-only and MAUI has no Linux support; Avalonia let me stay in C# and reuse Phase 1 code.</li>
+          <li><b>Local files before a database:</b> plans, logs and foods save as JSON and text on the device. A database comes later, only if devices need to share data.</li>
+          <li><b>Resilient AI calls:</b> Google Gemini on the free tier, with input checks, a cancel button, automatic retries and a switch to another model when one is busy.</li>
+        </ul>
+      </div>
+      <div class="brief">
+        <h3>By the numbers</h3>
+        <div class="numbers">
+          <div><b>4</b><span>main functions</span></div>
+          <div><b>3</b><span>online APIs</span></div>
+          <div><b>887</b><span>exercises built in</span></div>
+          <div><b>~5,300</b><span>lines of code</span></div>
+        </div>
+      </div>
+      <div class="brief">
+        <h3>Where it started</h3>
+        <figure>
+          <div class="shot"><img src="assets/lift-cycle-phase1-flow.webp" width="1400" height="788" alt="Phase 1 flow diagram: start, load foods, main menu, then Food Library, Workout and Meal Builder, and Progress Tracker, each reading and writing text files." loading="lazy"></div>
+          <figcaption>Phase 1: how the original console app flows.</figcaption>
+        </figure>
+      </div>
+      <div class="brief">
+        <h3>Next</h3>
+        <p>Run and test it on a Raspberry Pi 4 with a touch display, then turn the desktop app into a mobile app.</p>
+      </div>
+      <a class="top" href="#main">↑ Back to top</a>
+    </article>
+
+    <!-- ===== CASE FILE 02 ===== -->
+    <article class="case" id="home-nas" aria-labelledby="nas">
+      <p class="file">Case file 02 · Home lab</p>
+      <h2 id="nas">Home NAS</h2>
+      <p class="one">An old MSI gaming laptop turned into a protected family photo server: four 1TB drives pooled with parity protection, a Google Photos-style app, and secure access from anywhere.</p>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo: planning, build and documentation</dd></div>
+        <div><dt>Status</dt><dd>Complete · Nov 2026</dd></div>
+        <div><dt>Stack</dt><dd>OpenMediaVault 8 (Debian 13) · mergerfs · SnapRAID · Docker · Immich · Tailscale</dd></div>
+      </dl>
+
+      <figure>
+        <div class="shot"><img src="assets/home-nas.webp" width="1400" height="788" alt="A closed black laptop on a dark desk with Ethernet and power plugged in, and a USB hub and a stack of four drives with status lights behind it." loading="lazy"></div>
+        <figcaption>The server: lid closed, running 24/7.</figcaption>
+      </figure>
+
+      <div class="brief">
+        <h3>The goal</h3>
+        <p>One shared, protected home for the family’s photos that every device can reach, built on a budget.</p>
+      </div>
+      <div class="brief">
+        <h3>What I built</h3>
+        <ul>
+          <li><b>Storage:</b> formatted four 1TB drives, pooled three with mergerfs into one 2.7TB share, and made the fourth a SnapRAID parity drive.</li>
+          <li><b>Migration:</b> copied and verified about 150GB of photos before wiping the drives, then restored them to the NAS.</li>
+          <li><b>Access:</b> SMB sharing to Windows PCs, Immich in Docker as a photo app, and Tailscale for secure remote access from a phone.</li>
+          <li><b>Health:</b> S.M.A.R.T. disk checks, a nightly parity sync with a safety threshold, and a weekly scrub.</li>
+        </ul>
+      </div>
+      <div class="brief">
+        <h3>Key decisions</h3>
+        <ul>
+          <li><b>Reuse, don’t buy:</b> the original plan was a Raspberry Pi 5. When the 8GB board rose to about $200, I switched to an old laptop and saved about $250.</li>
+          <li><b>Protect against mistakes:</b> the nightly sync stops if more than 50 files were deleted, and Immich reads the photos as a read-only library.</li>
+          <li><b>Reserved address, not static:</b> the NAS stays on DHCP and the router reserves its address, so it’s simple to manage.</li>
+        </ul>
+      </div>
+      <div class="brief">
+        <h3>By the numbers</h3>
+        <div class="numbers">
+          <div><b>2.7 TB</b><span>pooled storage</span></div>
+          <div><b>10,115</b><span>photos verified, 0 mismatched</span></div>
+          <div><b>4</b><span>drives, 1 for parity</span></div>
+          <div><b>~$250</b><span>saved by reusing a laptop</span></div>
+        </div>
+      </div>
+      <div class="brief">
+        <h3>Next</h3>
+        <div>
+          <p>Test remote access on mobile data, add family accounts in Immich, turn on two-step verification for remote access, and keep a second copy of the photos off-site.</p>
+          <p style="margin-top:18px"><a class="dl" href="Home-NAS-Overview.pdf">Download the full project overview (PDF, 16 pages)</a></p>
+        </div>
+      </div>
+      <a class="top" href="#main">↑ Back to top</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eyebrow" style="color:#cdb48f">Contact</p>
+        <h2>Let’s talk.</h2>
+        <ul class="contact">
+          <li><a href="mailto:denniscochardo@outlook.com">denniscochardo@outlook.com</a></li>
+          <li><a href="https://www.linkedin.com/in/denniscochardo" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/DennisCochardo" rel="noopener">GitHub</a></li>
+          <li><a href="resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <small>© 2026 Dennis Cochardo · Maryland</small>
+  </div>
+</footer>
+</body>
+</html>
